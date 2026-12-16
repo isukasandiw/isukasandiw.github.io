@@ -1,26 +1,63 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Default theme is rendered before hydration. Future themes can override these
+   semantic variables with an explicit data-theme selector. */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #080F1E;
+  --background-secondary: #0C1628;
+  --surface: #101D32;
+  --surface-elevated: #162640;
+  --accent: #3B82F6;
+  --accent-hover: #2563EB;
+  --accent-secondary: #60A5FA;
+  --accent-light: #93C5FD;
+  --foreground: #F1F5F9;
+  --text-secondary: #94A9C9;
+  --text-muted: #647B9E;
+  --border: #1E304D;
+  --border-hover: #334D73;
+  --on-accent: var(--background);
+  --on-accent-hover: var(--foreground);
+  --content-width: 72rem;
+  --section-spacing: clamp(3.5rem, 7vw, 6rem);
+  --nav-height: 4.5rem;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-secondary: var(--accent-secondary);
+  --color-accent-light: var(--accent-light);
   --color-foreground: var(--foreground);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-border-hover: var(--border-hover);
+  --color-on-accent: var(--on-accent);
+  --color-on-accent-hover: var(--on-accent-hover);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-height) + 1rem); }
+  body { background: var(--background); color: var(--foreground); font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif; }
+  :focus-visible { outline: 2px solid var(--accent-light); outline-offset: 4px; }
+  ::selection { background: var(--accent); color: var(--on-accent); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .portfolio-section { padding-block: var(--section-spacing); border-bottom: 1px solid var(--border); }
+  .portfolio-card { min-width: 0; border: 1px solid var(--border); border-radius: 0.75rem; background: var(--surface); padding: clamp(1.25rem, 3vw, 2rem); }
+  .text-link { color: var(--accent-secondary); text-decoration: underline; text-underline-offset: 4px; }
+  .text-link:hover { color: var(--accent-light); }
 }
