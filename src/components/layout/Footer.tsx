@@ -1,6 +1,20 @@
+import { ArrowUp } from "lucide-react";
 import Container from "@/components/ui/Container";
+import SocialLinks from "@/components/ui/SocialLinks";
 import { personal } from "@/data/personal";
 
 export default function Footer() {
-  return <footer className="bg-background-secondary py-8"><Container className="flex flex-col gap-4 text-sm text-text-secondary sm:flex-row sm:items-center sm:justify-between"><p>© {new Date().getFullYear()} {personal.name}. All rights reserved.</p><a href="#home" className="text-link">Back to top</a></Container></footer>;
+  return (
+    <footer className="site-footer">
+      <Container>
+        <div className="footer-row">
+          <p>© {new Date().getFullYear()} {personal.name}</p>
+          <div className="footer-actions">
+            <SocialLinks />
+            <a href="#home" className="icon-button" aria-label="Back to top"><ArrowUp size={19} aria-hidden="true" /></a>
+          </div>
+        </div>
+      </Container>
+    </footer>
+  );
 }

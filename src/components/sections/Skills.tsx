@@ -1,13 +1,36 @@
+import { BrainCircuit, CodeXml, Database, Network, Server, Wrench, Cloud } from "lucide-react";
 import Container from "@/components/ui/Container";
 import SectionHeading from "@/components/ui/SectionHeading";
+import TechBadges from "@/components/ui/TechBadges";
 import { skills } from "@/data/skills";
 
+const icons = {
+  languages: CodeXml,
+  web: Server,
+  storage: Database,
+  infrastructure: Cloud,
+  distributed: Network,
+  ai: BrainCircuit,
+  tools: Wrench,
+};
+
 export default function Skills() {
-  return <section id="skills" aria-labelledby="skills-heading" className="portfolio-section"><Container>
-    <SectionHeading id="skills-heading" title="Technical Skills" description="Technologies and tools, organized by category." />
-    <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{skills.map((category) => <article key={category.id} className="portfolio-card">
-      <h3 className="text-lg font-semibold text-foreground">{category.name}</h3>
-      {category.skills.length ? <ul className="mt-4 space-y-2 text-text-secondary">{category.skills.map((skill) => <li key={skill}>{skill}</li>)}</ul> : <p className="mt-4 text-text-secondary">Skills — to be added</p>}
-    </article>)}</div>
-  </Container></section>;
+  return (
+    <section id="skills" aria-labelledby="skills-heading" className="portfolio-section">
+      <Container className="section-reveal">
+        <SectionHeading id="skills-heading" title="Technical skills" />
+        <div className="skills-grid">
+          {skills.map((category) => {
+            const Icon = icons[category.id];
+            return (
+              <article key={category.id} className="portfolio-card skill-card" data-category={category.id}>
+                <div className="skill-card__title"><span className="icon-tile"><Icon size={19} aria-hidden="true" /></span><h3>{category.name}</h3></div>
+                <TechBadges items={category.skills} label={category.name} />
+              </article>
+            );
+          })}
+        </div>
+      </Container>
+    </section>
+  );
 }

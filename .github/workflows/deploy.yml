@@ -36,6 +36,8 @@ jobs:
         run: npm ci
 
       - name: Build Next.js application
+        env:
+          PORTFOLIO_PUBLIC_PHONE: ${{ vars.PORTFOLIO_PUBLIC_PHONE }}
         run: npm run build
 
       - name: Upload static files

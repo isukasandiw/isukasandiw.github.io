@@ -1,11 +1,8 @@
-import type { PersonalInfo } from "@/types/portfolio";
-
-export const personal: PersonalInfo = {
+export const personal = {
   name: "Isuka Sandiw",
-  title: "Professional title — to be added",
-  summary: "A short introduction covering my focus, interests and professional goals will appear here.",
-  profileImage: null,
-  cvUrl: null,
-  email: null,
-  socialLinks: [],
+  title: "Software Engineering & Distributed Systems",
+  location: "Colombo, Sri Lanka",
+  email: "isuka.22@cse.mrt.ac.lk",
+  summary: "Final-year Computer Science and Engineering undergraduate at the University of Moratuwa, focused on backend engineering, distributed systems and scalable software development, with a growing interest in Agentic AI and intelligent systems.",
+  cvFile: null as string | null,
 };

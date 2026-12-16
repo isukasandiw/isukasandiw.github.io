@@ -1,30 +1,30 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
+import { links } from "@/data/links";
+import { personal } from "@/data/personal";
 import "./globals.css";
+import "./projects.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+const geist = localFont({ src: "./fonts/Geist-Variable.woff2", variable: "--font-geist-sans", weight: "100 900", display: "swap" });
+const geistMono = localFont({ src: "./fonts/GeistMono-Variable.woff2", variable: "--font-geist-mono", weight: "100 900", display: "swap", preload: false });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const title = `${personal.name} | ${personal.title}`;
+const description = "Personal portfolio of Isuka Sandiw, a Computer Science and Engineering undergraduate at the University of Moratuwa, interested in backend engineering, distributed systems, scalable applications and Agentic AI.";
+const socialImage = { url: "/social-card.png", width: 1200, height: 630, alt: title };
 
 export const metadata: Metadata = {
-  title: "Isuka Sandiw | Portfolio",
-  description: "The personal portfolio of Isuka Sandiw.",
+  metadataBase: new URL(links.site),
+  title,
+  description,
+  alternates: { canonical: links.site },
+  openGraph: { title, description, type: "website", url: links.site, siteName: personal.name, locale: "en_LK", images: [socialImage] },
+  twitter: { card: "summary_large_image", title, description, images: [socialImage] },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      data-theme="dark"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={`${geist.variable} ${geistMono.variable} antialiased`}>
+      <body>{children}</body>
     </html>
   );
 }
